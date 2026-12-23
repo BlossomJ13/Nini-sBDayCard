@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body{
+      background-image: url('Images/ninibdaybg.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    
+    .paper {
+      background-color: #fffdf3;
+      background-image: linear-gradient (
+        110deg, #f3ead6, #fffdf3, #f5ecd9
+      );
+      
+      width: 85%;
+      max-width: 650px;
+      min-height: 750px;
+      padding: 55px;
+      box-sizing: border-box;
+      
+      border-radius: 2px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      
+/*text styling*/
+      font-family: 'Courier New', monospace;
+      font-size: 18px;
+      line-height: 1.8;
+      color: #514535;
+      white-space: pre-wrap; 
+      overflow-wrap: break-word;
+      
+    }
+  </style>
+</head>
+<body>
+  
+  padding: 40px 15px 110px;
+  box-sizing: border-box;
+  
+  <div class="paper" id="card-text"></div>
+  
+  <script>
+    const message = "Happy Birthday!!\n\nI hope you have the best day ever. Thanks for being such an awesome friend!\n\n -From me";
+    const speed = 50;
+    
+    let index = 0;
+    const textContainer = document.getElementById("card-text");
+    
+    function typeWriter() {
+      if (index < message.length) {
+        textContainer.textContent += message.charAt(index);
+        index++;
+        setTimeout(typeWriter,speed);
+      }
+    }
+    
+    typeWriter ();
+  </script>
+  
+</body>
+</html>
