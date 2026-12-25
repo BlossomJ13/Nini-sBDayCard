@@ -136,6 +136,50 @@ content="width=device-width, initial-scale=1.0">
     box-shadow: 0 5px 20px #0003;
     z-index: 10;
   }
+
+  /*Mobile layout */
+@media screen and (max-width: 600px) {
+
+  body {
+     padding: 30px 15px 120px;
+     align-items: flex-start;
+     background-attachment: scroll;
+ }
+    .paper {
+        width: 100%;
+        min-height: 450px;
+        padding: 30px 25px;
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .music-player {
+        width: 85%;
+        max-width: 340px;
+        padding: 10px 14px;
+        box-sizing: border-box;
+        bottom: 20px;
+        gap: 10px;
+    }
+
+    .record {
+        width: 35px;
+        height: 35px;
+    }
+
+    .song-info {
+        font-size: 12px;
+    }
+
+    .artist {
+        font-size: 10px;
+    }
+
+    #openCard {
+        font-size: 15px;
+        padding: 14px 22px;
+    }
+}
   </style>
 </head>
 <body>
