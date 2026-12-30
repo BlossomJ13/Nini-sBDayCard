@@ -260,6 +260,13 @@ Love, Jade`;
 
   let soundIndex = 0;
 
+  const isMobile = window.innerWidth <= 600;
+
+const mobileTyping = new Audio("Audio/typing.mp3");
+mobileTyping.loop = true;
+mobileTyping.volume = 0.2;
+mobileTyping.preload = "auto";
+
   function playTypingSound() {
     const sound = typingSounds[soundIndex];
 
@@ -311,30 +318,46 @@ function typeWriter() {
         }
 */
 
-if (message.charAt(target - 1).trim() !== ""){
-  if (window.innerWidth > 600) {
-    playTypingSound();
-  }
+if (message.charAt(target - 1).trim() !== "") {
+    if (!isMobile) {
+        playTypingSound();
+    }
 }
         index = target;
     }
 
     if (index < message.length) {
         requestAnimationFrame(typeWriter);
-    } else {
-        typingSounds.forEach(sound => {
-            sound.pause();
-            sound.currentTime = 0;
-        });
-    }
+   } else {
+    typingSounds.forEach(sound => {
+        sound.pause();
+        sound.currentTime = 0;
+    });
+
+    mobileTyping.pause();
+    mobileTyping.currentTime = 0;
+}
 }
 // Start the letter and music
-  openButton.addEventListener("click", () => {
+/*  openButton.addEventListener("click", () => {
 
     openButton.style.display = "none";
     music.play().catch(console.error);
     typeWriter();
   });
+*/
+openButton.addEventListener("click", () => {
+
+    openButton.style.display = "none";
+
+    music.play().catch(console.error);
+
+    if (isMobile) {
+        mobileTyping.play().catch(console.error);
+    }
+
+    typeWriter();
+});
 
 // Play and pause button
 playPause.addEventListener("click", () => {
