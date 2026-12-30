@@ -306,10 +306,16 @@ function typeWriter() {
     if (target > index) {
         textContainer.textContent = message.slice(0, target);
 
-        if (message.charAt(target - 1).trim() !== "") {
+   /*     if (message.charAt(target - 1).trim() !== "") {
             playTypingSound();
         }
+*/
 
+if (message.charAt(target - 1).trim() !== ""){
+  if (window.innerWidth > 600) {
+    playTypingSound();
+  }
+}
         index = target;
     }
 
