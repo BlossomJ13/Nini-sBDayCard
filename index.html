@@ -214,17 +214,31 @@ content="width=device-width, initial-scale=1.0">
   
  <script>
   const message = `Happy 20th Birthday Nini!!
-I love you so much! I miss you everyday. I hope this year brings you everything you want. I love our friendship and value it so much. I appreciate how no matter how long we are apart, it's never awkward when we see each other again. I'm sorry that we seem to keep celebrating your birthday later in the year now with our schedules. I hope you understand that no matter what you are still so important to me and that if you ever needed me for anything, I am just two phone calls away.
+I love you so much! I miss you everyday. I hope this year brings you everything you want. I love our friendship and value it so much. I appreciate how no matter how long we are apart, it's never awkward when we see each other again. I'm sorry that we seem to keep celebrating your birthday later in the year now with our schedules. I hope you understand that no matter what, you are still so important to me and that if you ever needed me for anything, I am just two phone calls away.
 #donotdisturbwarrior
-I made this little website for you and I attached it to the little keychain I got for you, hopefully as a little reminder that someone (me) loves and cares about you. 
+I made this little website for you and I attached it to the keychain I got for you, hopefully as a reminder that someone (me) loves and cares about you. 
 Happy Birthday Nhi
 
 Love, Jade`;
 
-  const speed = 50;
+  const speed = window.innerWidth <= 600 ? 25:50;
   let index = 0;
 
   const textContainer = document.getElementById("card-text");
+  function sizePaper() {
+    const currentText = textContainer.textContent;
+
+    textContainer.style.minHeight = "";
+    textContainer.textContent = message;
+
+    const fullHeight = textContainer.offsetHeight;
+
+    textContainer.style.minHeight = fullHeight + "px";
+    textContainer.textContent = currentText;
+  }
+
+  sizePaper();
+  window.addEventListener("resize", sizePaper);
   const music = document.getElementById("bgMusic");
   const openButton = document.getElementById("openCard");
   const playPause = document.getElementById("playPause");
@@ -257,7 +271,7 @@ Love, Jade`;
   }
 
 // Typewriter animation
-  function typeWriter() {
+/*  function typeWriter() {
     if (index < message.length) {
         const character = message.charAt(index);
         textContainer.textContent += character;
@@ -275,7 +289,39 @@ Love, Jade`;
         });
     }
 }
+*/
+let typingStart = null;
 
+function typeWriter() {
+    if (typingStart === null) {
+        typingStart = performance.now();
+    }
+
+    const elapsed = performance.now() - typingStart;
+    const target = Math.min(
+        Math.floor(elapsed / speed) + 1,
+        message.length
+    );
+
+    if (target > index) {
+        textContainer.textContent = message.slice(0, target);
+
+        if (message.charAt(target - 1).trim() !== "") {
+            playTypingSound();
+        }
+
+        index = target;
+    }
+
+    if (index < message.length) {
+        requestAnimationFrame(typeWriter);
+    } else {
+        typingSounds.forEach(sound => {
+            sound.pause();
+            sound.currentTime = 0;
+        });
+    }
+}
 // Start the letter and music
   openButton.addEventListener("click", () => {
 
